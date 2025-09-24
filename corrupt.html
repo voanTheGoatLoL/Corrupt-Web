@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrupt-Ware Shop & Scripts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 0, 0, 0.5);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff0000, #ff6600, #cc0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 0, 0, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .admin-login-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #fff;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .admin-login-btn:hover {
+            background: linear-gradient(45deg, #cc0000, #ff0000);
+            transform: translateY(-2px);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1500;
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            z-index: 2000;
+            min-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-controls {
+            display: none;
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff0000, #ff6600, #cc0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+            to { text-shadow: 0 0 30px rgba(255, 102, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.6); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .marketplace-section {
+            padding: 5rem 0 2rem 0;
+            margin-top: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff0000, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 50px;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .tab.active {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+        }
+
+        .tab:hover {
+            background: rgba(255, 0, 0, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .script-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .script-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .script-card:hover::before {
+            opacity: 1;
+            animation: shimmer 1.5s ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .script-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.3);
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+
+        .script-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff6600;
+        }
+
+        .script-description {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .script-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #00ff00;
+        }
+
+        .script-price.free {
+            color: #00ff88;
+        }
+
+        .script-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .script-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .add-script-form {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ff6600;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            opacity: 0.7;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff6600;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .password-input {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .password-input input {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .scripts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Corrupt-Ware</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="admin-login-btn" onclick="showAdminLogin()">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Corrupt-Ware</h1>
+            <p>Premium Roblox Scripts & Tools Marketplace</p>
+            <p>Discover powerful scripts, free utilities, and premium tools for Roblox</p>
+        </div>
+    </section>
+
+    <section id="marketplace" class="marketplace-section">
+        <div class="container">
+            <h2 class="section-title">Script Marketplace</h2>
+            <p class="section-subtitle">Browse our collection of free and premium Roblox scripts</p>
+            
+            <div class="category-tabs">
+                <div class="tab active" onclick="switchCategory('all')">All Scripts</div>
+                <div class="tab" onclick="switchCategory('free')">Free Scripts</div>
+                <div class="tab" onclick="switchCategory('paid')">Premium Scripts</div>
+            </div>
+
+            <div class="scripts-grid" id="scriptsGrid">
+                <div class="empty-state">
+                    <h3>No scripts available yet</h3>
+                    <p>Check back soon for new script releases!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="overlay" id="overlay" onclick="hideAdminPanel()"></div>
+
+    <div class="admin-panel" id="adminPanel">
+        <button class="close-btn" onclick="hideAdminPanel()">&times;</button>
+        <h2 style="margin-bottom: 1rem; color: #ff6600;">Admin Login</h2>
+        <div class="password-input">
+            <input type="password" id="adminPassword" placeholder="Enter admin password">
+            <button class="btn btn-primary" onclick="loginAdmin()">Login</button>
+        </div>
+    </div>
+
+    <div class="admin-controls" id="adminControls">
+        <h3 style="margin-bottom: 1rem; color: #ff6600;">Admin Controls</h3>
+        <button class="btn btn-primary" onclick="showAddScriptForm()" style="margin-bottom: 1rem; width: 100%;">Add New Script</button>
+        <button class="btn btn-secondary" onclick="logoutAdmin()" style="width: 100%;">Logout</button>
+    </div>
+
+    <div class="admin-panel" id="addScriptPanel">
+        <button class="close-btn" onclick="hideAddScriptForm()">&times;</button>
+        <h2 style="margin-bottom: 1rem; color: #ff6600;">Add New Script</h2>
+        <form class="add-script-form" onsubmit="addScript(event)">
+            <div class="form-group">
+                <label>Script Title</label>
+                <input type="text" id="scriptTitle" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="scriptDescription" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="scriptCategory" required>
+                    <option value="free">Free</option>
+                    <option value="paid">Premium</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Price (leave empty for free scripts)</label>
+                <input type="text" id="scriptPrice" placeholder="e.g., $5.99 or leave empty for free">
+            </div>
+            <div class="form-group">
+                <label>Tags (comma separated)</label>
+                <input type="text" id="scriptTags" placeholder="e.g., exploit, gui, utility">
+            </div>
+            <div class="form-group">
+                <label>Download/Purchase Link</label>
+                <input type="url" id="scriptLink" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Script</button>
+        </form>
+    </div>
+
+    <script>
+        // Particle animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Admin functionality
+        let isAdmin = false;
+        const adminPassword = 'corrupt123'; // Change this to your desired password
+        let scripts = [];
+        let currentCategory = 'all';
+
+        function showAdminLogin() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('addScriptPanel').style.display = 'none';
+        }
+
+        function loginAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === adminPassword) {
+                isAdmin = true;
+                document.getElementById('adminControls').style.display = 'block';
+                hideAdminPanel();
+                alert('Admin login successful!');
+            } else {
+                alert('Incorrect password!');
+            }
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            document.getElementById('adminControls').style.display = 'none';
+        }
+
+        function showAddScriptForm() {
+            if (!isAdmin) return;
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('addScriptPanel').style.display = 'block';
+        }
+
+        function hideAddScriptForm() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('addScriptPanel').style.display = 'none';
+        }
+
+        function addScript(event) {
+            event.preventDefault();
+            if (!isAdmin) return;
+
+            const script = {
+                id: Date.now(),
+                title: document.getElementById('scriptTitle').value,
+                description: document.getElementById('scriptDescription').value,
+                category: document.getElementById('scriptCategory').value,
+                price: document.getElementById('scriptPrice').value || 'FREE',
+                tags: document.getElementById('scriptTags').value.split(',').map(tag => tag.trim()),
+                link: document.getElementById('scriptLink').value
+            };
+
+            scripts.push(script);
+            saveScripts();
+            renderScripts();
+            hideAddScriptForm();
+            
+            // Reset form
+            document.querySelector('.add-script-form').reset();
+        }
+
+        function switchCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            renderScripts();
+        }
+
+        function renderScripts() {
+            const grid = document.getElementById('scriptsGrid');
+            let filteredScripts = scripts;
+
+            if (currentCategory === 'free') {
+                filteredScripts = scripts.filter(script => script.category === 'free');
+            } else if (currentCategory === 'paid') {
+                filteredScripts = scripts.filter(script => script.category === 'paid');
+            }
+
+            if (filteredScripts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No ${currentCategory === 'all' ? '' : currentCategory} scripts available yet</h3>
+                        <p>Check back soon for new script releases!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredScripts.map(script => `
+                <div class="script-card">
+                    <h3 class="script-title">${script.title}</h3>
+                    <p class="script-description">${script.description}</p>
+                    <div class="script-price ${script.price === 'FREE' ? 'free' : ''}">${script.price}</div>
+                    <div class="script-tags">
+                        ${script.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="script-actions">
+                        <a href="${script.link}" target="_blank" class="btn btn-primary">
+                            ${script.price === 'FREE' ? 'Download' : 'Purchase'}
+                        </a>
+                        ${isAdmin ? `<button class="btn btn-secondary" onclick="deleteScript(${script.id})">Delete</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteScript(id) {
+            if (!isAdmin) return;
+            if (confirm('Are you sure you want to delete this script?')) {
+                scripts = scripts.filter(script => script.id !== id);
+                saveScripts();
+                renderScripts();
+            }
+        }
+
+        function saveScripts() {
+            // In a real application, you would save to a database
+            // For demo purposes, we'll use localStorage (note: not supported in artifacts)
+            // You would replace this with API calls to your backend
+            console.log('Scripts would be saved to database:', scripts);
+        }
+
+        function loadScripts() {
+            // In a real application, you would load from a database
+            // For demo purposes, we'll use localStorage (note: not supported in artifacts)
+            // You would replace this with API calls to your backend
+            console.log('Scripts would be loaded from database');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        createParticles();
+        loadScripts();
+        renderScripts();
+    </script>
+</body>
+</html>
